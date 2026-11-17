@@ -132,3 +132,47 @@ h1, h2, h3, .logo {
     .site-footer a {
         color: var(--red);
     }
+/* Content pages */
+.page-header {
+    background: var(--red);
+    color: #fff;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+    .page-header h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+.page-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    width: 100%;
+}
+
+.page-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.rte h2 {
+    margin: 2rem 0 1rem;
+}
+
+.rte p {
+    margin-bottom: 1rem;
+}
+
+.rte a {
+    color: var(--red);
+}
+
+@media (max-width: 600px) {
+    .page-image {
+        height: 250px;
+    }
+}

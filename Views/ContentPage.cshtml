@@ -1,0 +1,20 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ContentPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "_Layout.cshtml";
+    var title = string.IsNullOrWhiteSpace(Model.PageTitle) ? Model.Name : Model.PageTitle;
+}
+
+<section class="page-header">
+    <h1>@title</h1>
+</section>
+
+<section class="page-content">
+    @if (Model.PageImage != null)
+    {
+        <img src="@Model.PageImage.GetCropUrl(width: 1000)" alt="@title" loading="lazy" class="page-image" />
+    }
+    <div class="rte">
+        @Model.BodyText
+    </div>
+</section>
