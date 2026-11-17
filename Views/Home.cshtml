@@ -1,17 +1,12 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Home>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
-    Layout = null;
+    Layout = "_Layout.cshtml";
+    var heroImage = Model.HeroImage?.Url();
 }
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@Model.Name</title>
-</head>
-<body>
+
+<section class="hero" style="@(heroImage != null ? $"background-image: url('{heroImage}')" : "")">
     <h1>@Model.HeroTitle</h1>
     <p>@Model.HeroText</p>
-</body>
-</html>
+    <a href="#" class="btn">Boka bord</a>
+</section>

@@ -1,0 +1,41 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var root = Model.Root();
+}
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.Name | Napoli Center</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <a href="@root.Url()" class="logo">Napoli <span>Center</span></a>
+        <nav class="site-nav">
+            <ul>
+                <li><a href="@root.Url()" class="@(Model.Id == root.Id ? "active" : "")">Hem</a></li>
+                @foreach (var item in root.Children().Where(x => x.IsVisible()))
+                {
+                    <li>
+                        <a href="@item.Url()" class="@(Model.Id == item.Id ? "active" : "")">@item.Name</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <p>© @DateTime.Now.Year Napoli Center · Skapad av Noel Zemicael</p>
+    </footer>
+</body>
+</html>
