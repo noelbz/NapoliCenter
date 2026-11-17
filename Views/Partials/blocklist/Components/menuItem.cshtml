@@ -1,0 +1,18 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<Umbraco.Cms.Web.Common.PublishedModels.MenuItem>>
+@{
+    var item = Model.Content;
+}
+
+<article class="menu-item">
+    @if (item.Image != null)
+    {
+        <img src="@item.Image.GetCropUrl(width: 160, height: 160)" alt="@item.Title" width="80" height="80" loading="lazy" />
+    }
+    <div class="menu-item-info">
+        <div class="menu-item-top">
+            <h3>@item.Title</h3>
+            <span class="price">@item.Price kr</span>
+        </div>
+        <p>@item.Description</p>
+    </div>
+</article>

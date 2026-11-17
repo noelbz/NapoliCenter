@@ -176,3 +176,65 @@ h1, h2, h3, .logo {
         height: 250px;
     }
 }
+/* Menu */
+.page-header p {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.menu-list {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    width: 100%;
+}
+
+.menu-heading {
+    color: var(--red);
+    font-size: 2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--red);
+}
+
+.menu-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px dashed #ccc;
+}
+
+    .menu-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+.menu-item-info {
+    flex: 1;
+}
+
+.menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+    .menu-item-top h3 {
+        font-size: 1.2rem;
+    }
+
+.price {
+    font-weight: 600;
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.menu-item p {
+    color: #666;
+    font-size: 0.95rem;
+}
