@@ -21,12 +21,13 @@
 
     @if (!string.IsNullOrWhiteSpace(Model.MapAddress))
     {
-        <div class="map">
-            <iframe src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.MapAddress)&output=embed"
-                    title="Karta: @Model.MapAddress"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen></iframe>
+        <div class="map"
+             data-map-src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.MapAddress)&output=embed"
+             data-map-title="Karta: @Model.MapAddress">
+            <div class="map-placeholder">
+                <p>🗺️ Kartan visas via Google Maps, som använder cookies.</p>
+                <button type="button" class="btn" data-consent="all">Godkänn cookies och visa karta</button>
+            </div>
         </div>
     }
 </section>

@@ -10,10 +10,10 @@
     <title>@Model.Name | Napoli Center</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/site.css" />
-    <script src="/js/site.js" defer></script>
+    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
+    <script src="/js/site.js" asp-append-version="true" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -44,6 +44,18 @@
 
     <footer class="site-footer">
         <p>© @DateTime.Now.Year Napoli Center · Skapad av Noel Zemicael</p>
+        <button type="button" class="cookie-settings-link" data-open-cookie-settings>Cookie-inställningar</button>
     </footer>
+
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie-inställningar" hidden>
+        <p>
+            🍪 Vi använder nödvändiga cookies för att sajten ska fungera. Med ditt godkännande
+            visar vi också en karta från Google Maps, som sätter egna cookies.
+        </p>
+        <div class="cookie-actions">
+            <button type="button" class="btn btn-secondary" data-consent="necessary">Endast nödvändiga</button>
+            <button type="button" class="btn" data-consent="all">Godkänn alla</button>
+        </div>
+    </div>
 </body>
 </html>
