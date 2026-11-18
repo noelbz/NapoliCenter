@@ -1,0 +1,69 @@
+﻿@model NapoliCenter.Models.BookingFormModel
+@using NapoliCenter.Controllers
+
+@if (TempData["BookingSuccess"] is string successMessage)
+{
+    <div class="booking-success">
+        <h2>Bokning mottagen!</h2>
+        <p>@successMessage</p>
+    </div>
+}
+else
+{
+    @using (Html.BeginUmbracoForm<BookingSurfaceController>(nameof(BookingSurfaceController.Submit), FormMethod.Post, new { @class = "booking-form" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" autocomplete="name" />
+                <span asp-validation-for="Name" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" type="tel" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="BookingDate"></label>
+                <input asp-for="BookingDate" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="BookingDate" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BookingTime"></label>
+                <select asp-for="BookingTime">
+                    <option value="">Välj tid</option>
+                    @for (var hour = 11; hour <= 21; hour++)
+                    {
+                        <option value="@($"{hour:00}:00")">@($"{hour:00}:00")</option>
+                        <option value="@($"{hour:00}:30")">@($"{hour:00}:30")</option>
+                    }
+                </select>
+                <span asp-validation-for="BookingTime" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Guests"></label>
+                <input asp-for="Guests" type="number" min="1" max="12" />
+                <span asp-validation-for="Guests" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Message"></label>
+            <textarea asp-for="Message" rows="4" placeholder="Allergier, barnstol, födelsedag..."></textarea>
+            <span asp-validation-for="Message" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn">Skicka bokning</button>
+    }
+}

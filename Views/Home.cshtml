@@ -3,10 +3,11 @@
 @{
     Layout = "_Layout.cshtml";
     var heroImage = Model.HeroImage?.Url();
+    var bookingPage = Model.Children().FirstOrDefault(x => x.ContentType.Alias == "bookingPage");
 }
 
 <section class="hero" style="@(heroImage != null ? $"background-image: url('{heroImage}')" : "")">
     <h1>@Model.HeroTitle</h1>
     <p>@Model.HeroText</p>
-    <a href="#" class="btn">Boka bord</a>
+    <a href="@(bookingPage?.Url() ?? "#")" class="btn">Boka bord</a>
 </section>

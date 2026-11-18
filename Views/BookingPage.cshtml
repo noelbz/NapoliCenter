@@ -1,0 +1,18 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.BookingPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "_Layout.cshtml";
+    var title = string.IsNullOrWhiteSpace(Model.PageTitle) ? Model.Name : Model.PageTitle;
+}
+
+<section class="page-header">
+    <h1>@title</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.Intro))
+    {
+        <p>@Model.Intro</p>
+    }
+</section>
+
+<section class="page-content">
+    @await Html.PartialAsync("~/Views/Partials/BookingForm.cshtml", new NapoliCenter.Models.BookingFormModel())
+</section>
