@@ -1,0 +1,71 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.SearchPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using System.Text.RegularExpressions
+@inject Umbraco.Cms.Core.IPublishedContentQuery ContentQuery
+@{
+    Layout = "_Layout.cshtml";
+    var title = string.IsNullOrWhiteSpace(Model.PageTitle) ? Model.Name : Model.PageTitle;
+
+    // Hämta sökordet från adressen, t.ex. /sok/?q=pizza
+    var query = Context.Request.Query["q"].ToString().Trim();
+
+    var results = string.IsNullOrWhiteSpace(query)
+        ? new List<PublishedSearchResult>()
+        : ContentQuery.Search(query)
+            .Where(r => r.Content.IsVisible() && r.Content.TemplateId > 0)
+            .ToList();
+}
+
+@functions {
+    // Skapar en kort förhandsvisning av sidans text
+    private static string GetExcerpt(IPublishedContent page)
+    {
+        var text = page.Value<object>("bodyText")?.ToString()
+                   ?? page.Value<string>("intro")
+                   ?? page.Value<string>("heroText")
+                   ?? string.Empty;
+
+        text = Regex.Replace(text, "<.*?>", " ");
+        text = Regex.Replace(text, @"\s+", " ").Trim();
+
+        return text.Length > 160 ? text[..160] + "…" : text;
+    }
+}
+
+<section class="page-header">
+    <h1>@title</h1>
+</section>
+
+<section class="page-content">
+    <form method="get" class="search-form" role="search">
+        <input type="search" name="q" value="@query" placeholder="Sök efter pizza, öppettider..." aria-label="Sökord" />
+        <button type="submit" class="btn">Sök</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(query))
+    {
+        <p class="search-summary">
+            @results.Count @(results.Count == 1 ? "träff" : "träffar") för <strong>"@query"</strong>
+        </p>
+
+        @if (results.Any())
+        {
+            <ul class="search-results">
+                @foreach (var result in results)
+                {
+                    <li>
+                        <a href="@result.Content.Url()">
+                            <h2>@result.Content.Name</h2>
+                            <p>@GetExcerpt(result.Content)</p>
+                            <span class="search-url">@result.Content.Url()</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>Inga träffar. Testa ett annat ord, t.ex. <a href="?q=pizza">pizza</a> eller <a href="?q=öppettider">öppettider</a>.</p>
+        }
+    }
+</section>
