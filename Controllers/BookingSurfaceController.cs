@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Globalization;
+using Microsoft.AspNetCore.Mvc;
 using NapoliCenter.Data;
 using NapoliCenter.Models;
 using Umbraco.Cms.Core.Cache;
@@ -14,6 +15,7 @@ namespace NapoliCenter.Controllers;
 
 public class BookingSurfaceController : SurfaceController
 {
+    private static readonly CultureInfo Swedish = new("sv-SE");
     private readonly IEFCoreScopeProvider<BookingContext> _scopeProvider;
 
     public BookingSurfaceController(
@@ -60,7 +62,10 @@ public class BookingSurfaceController : SurfaceController
         });
         scope.Complete();
 
-        TempData["BookingSuccess"] = $"Tack {model.Name}! Vi har tagit emot din bokning för {model.Guests} personer den {model.BookingDate:d MMMM} kl. {model.BookingTime}.";
+        TempData["BookingSuccess"] =
+            $"Tack {model.Name}! Vi har tagit emot din bokning för {model.Guests} personer " +
+            $"den {model.BookingDate.ToString("d MMMM", Swedish)} kl. {model.BookingTime}.";
+
         return RedirectToCurrentUmbracoPage();
     }
 }

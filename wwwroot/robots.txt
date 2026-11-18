@@ -1,0 +1,4 @@
+﻿User-agent: *
+Disallow: /umbraco/
+
+Sitemap: https://localhost:44317/sitemap.xml

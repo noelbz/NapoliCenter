@@ -12,8 +12,6 @@ else
 {
     @using (Html.BeginUmbracoForm<BookingSurfaceController>(nameof(BookingSurfaceController.Submit), FormMethod.Post, new { @class = "booking-form" }))
     {
-        @Html.AntiForgeryToken()
-
         <div class="form-row">
             <div class="form-group">
                 <label asp-for="Name"></label>
