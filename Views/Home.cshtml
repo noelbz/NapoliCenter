@@ -1,12 +1,18 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Home>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@inject NapoliCenter.Services.WeatherStore WeatherStore
 @{
     Layout = "_Layout.cshtml";
     var heroImage = Model.HeroImage?.Url();
     var bookingPage = Model.Children().FirstOrDefault(x => x.ContentType.Alias == "bookingPage");
+    var weather = WeatherStore.Current;
 }
 
 <section class="hero" style="@(heroImage != null ? $"background-image: url('{heroImage}')" : "")">
+    @if (weather != null)
+    {
+        <p class="weather">@weather.Emoji @weather.Temperature.ToString("0")°C i Stockholm · @weather.Message</p>
+    }
     <h1>@Model.HeroTitle</h1>
     <p>@Model.HeroText</p>
     <a href="@(bookingPage?.Url() ?? "#")" class="btn">Boka bord</a>
