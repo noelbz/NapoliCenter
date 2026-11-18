@@ -14,7 +14,19 @@
     {
         <img src="@Model.PageImage.GetCropUrl(width: 1000)" alt="@title" loading="lazy" class="page-image" />
     }
+
     <div class="rte">
         @Model.BodyText
     </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.MapAddress))
+    {
+        <div class="map">
+            <iframe src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.MapAddress)&output=embed"
+                    title="Karta: @Model.MapAddress"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+        </div>
+    }
 </section>
