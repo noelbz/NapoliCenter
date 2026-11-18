@@ -322,6 +322,12 @@ h1, h2, h3, .logo {
     color: #666;
     font-size: 0.95rem;
 }
+
+.spice {
+    font-size: 0.9rem;
+    margin-left: 0.4rem;
+    cursor: help;
+}
 /* Booking form */
 .booking-form {
     display: flex;

@@ -73,6 +73,13 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		public virtual int Price => this.Value<int>(_publishedValueFallback, "price");
 
 		///<summary>
+		/// Spice Level
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.3.2+3e30ca2")]
+		[ImplementPropertyType("spiceLevel")]
+		public virtual int SpiceLevel => this.Value<int>(_publishedValueFallback, "spiceLevel");
+
+		///<summary>
 		/// Title
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.3.2+3e30ca2")]

@@ -1,0 +1,19 @@
+﻿{
+  "name": "Napoli Chili Rating",
+  "version": "1.0.2",
+  "extensions": [
+    {
+      "type": "propertyEditorUi",
+      "alias": "Napoli.PropertyEditorUi.ChiliRating",
+      "name": "Chili Rating Property Editor UI",
+      "element": "/App_Plugins/ChiliRating/chili-rating.js",
+      "elementName": "napoli-chili-rating",
+      "meta": {
+        "label": "Chili Rating",
+        "icon": "icon-flash",
+        "group": "common",
+        "propertyEditorSchemaAlias": "Umbraco.Integer"
+      }
+    }
+  ]
+}
