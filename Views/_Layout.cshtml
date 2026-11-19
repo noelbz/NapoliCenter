@@ -1,22 +1,53 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using System.Text.RegularExpressions
 @{
     var root = Model.Root();
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture;
+    var isHome = Model.Id == root.Id;
+
+    // Titel: bara "Napoli Center" på startsidan, annars "Sidnamn | Napoli Center"
+    var pageTitle = isHome ? "Napoli Center" : $"{Model.Name} | Napoli Center";
+
+    // Beskrivning för Google: Intro → Hero Text → början av Body Text → standardtext
+    var description = Model.Value<string>("intro")
+                      ?? Model.Value<string>("heroText")
+                      ?? Model.Value<object>("bodyText")?.ToString();
+
+    if (!string.IsNullOrWhiteSpace(description))
+    {
+        description = Regex.Replace(description, "<.*?>", " ");
+        description = Regex.Replace(description, @"\s+", " ").Trim();
+        if (description.Length > 155) description = description[..155] + "…";
+    }
+    else
+    {
+        description = Umbraco.T("Site.Description");
+    }
+
+    const string fontsUrl = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap";
 }
 <!DOCTYPE html>
 <html lang="@currentCulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@Model.Name | Napoli Center</title>
+    <title>@pageTitle</title>
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#2B2B2B" />
+    <link rel="canonical" href="@Model.Url(mode: UrlMode.Absolute)" />
+
+    @foreach (var culture in Model.Cultures.Keys.Where(c => !string.IsNullOrEmpty(c)))
+    {
+        <link rel="alternate" hreflang="@culture" href="@Model.Url(culture, UrlMode.Absolute)" />
+    }
+
+    @await RenderSectionAsync("Head", required: false)
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
-          rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    </noscript>
+    <link href="@fontsUrl" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="@fontsUrl" rel="stylesheet"></noscript>
+
     <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
     <script src="/js/site.js" asp-append-version="true" defer></script>
 </head>
@@ -26,7 +57,7 @@
 
         <nav class="site-nav" id="site-nav">
             <ul>
-                <li><a href="@root.Url()" class="@(Model.Id == root.Id ? "active" : "")">@Umbraco.T("Nav.Home")</a></li>
+                <li><a href="@root.Url()" class="@(isHome ? "active" : "")">@Umbraco.T("Nav.Home")</a></li>
                 @foreach (var item in root.Children().Where(x => x.IsVisible()))
                 {
                     <li>

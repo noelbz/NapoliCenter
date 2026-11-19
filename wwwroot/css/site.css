@@ -1,5 +1,6 @@
 ﻿:root {
     --red: #C8102E;
+    --red-light: #FF6B7A;
     --cream: #FFF8F0;
     --green: #3A7D44;
     --dark: #2B2B2B;
@@ -49,7 +50,7 @@ h1, h2, h3, .logo {
 }
 
     .logo span {
-        color: var(--red);
+        color: var(--red-light);
     }
 
 .site-nav ul {
@@ -67,8 +68,9 @@ h1, h2, h3, .logo {
 
     .site-nav a:hover,
     .site-nav a.active {
-        color: var(--red);
+        color: var(--red-light);
     }
+
 /* Language switcher */
 .site-nav {
     margin-left: auto;
@@ -105,6 +107,7 @@ h1, h2, h3, .logo {
         margin-left: 0;
     }
 }
+
 /* Hamburger menu */
 .nav-toggle {
     display: none;
@@ -165,6 +168,7 @@ h1, h2, h3, .logo {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 }
+
 /* Hero */
 .hero {
     flex: 1;
@@ -179,6 +183,7 @@ h1, h2, h3, .logo {
     color: var(--cream);
     position: relative;
 }
+
     .hero .weather {
         font-size: 0.95rem;
         font-weight: 500;
@@ -235,8 +240,9 @@ h1, h2, h3, .logo {
 }
 
     .site-footer a {
-        color: var(--red);
+        color: var(--red-light);
     }
+
 /* Content pages */
 .map {
     margin-top: 2rem;
@@ -251,6 +257,7 @@ h1, h2, h3, .logo {
         height: 350px;
         border: 0;
     }
+
 .page-header {
     background: var(--red);
     color: #fff;
@@ -291,11 +298,16 @@ h1, h2, h3, .logo {
     color: var(--red);
 }
 
+.rte > :first-child {
+    margin-top: 0;
+}
+
 @media (max-width: 600px) {
     .page-image {
         height: 180px;
     }
 }
+
 /* Menu */
 .page-header p {
     margin-top: 0.5rem;
@@ -364,6 +376,7 @@ h1, h2, h3, .logo {
     margin-left: 0.4rem;
     cursor: help;
 }
+
 /* Booking form */
 .booking-form {
     display: flex;
@@ -474,6 +487,7 @@ h1, h2, h3, .logo {
             align-self: stretch;
         }
 }
+
 /* Search */
 .search-form {
     display: flex;
@@ -548,6 +562,7 @@ h1, h2, h3, .logo {
     font-size: 0.85rem;
     color: var(--green);
 }
+
 /* Cookie consent */
 .cookie-banner {
     position: fixed;
