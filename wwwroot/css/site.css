@@ -69,6 +69,42 @@ h1, h2, h3, .logo {
     .site-nav a.active {
         color: var(--red);
     }
+/* Language switcher */
+.site-nav {
+    margin-left: auto;
+}
+
+.lang-switch {
+    display: flex;
+    gap: 0.25rem;
+}
+
+    .lang-switch a {
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        opacity: 0.6;
+    }
+
+        .lang-switch a:hover,
+        .lang-switch a.active {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+@media (max-width: 768px) {
+    .lang-switch {
+        margin-left: auto;
+    }
+
+    .site-nav {
+        order: 10;
+        margin-left: 0;
+    }
+}
 /* Hamburger menu */
 .nav-toggle {
     display: none;

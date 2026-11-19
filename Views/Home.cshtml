@@ -11,9 +11,9 @@
 <section class="hero" style="@(heroImage != null ? $"background-image: url('{heroImage}')" : "")">
     @if (weather != null)
     {
-        <p class="weather">@weather.Emoji @weather.Temperature.ToString("0")°C i Stockholm · @weather.Message</p>
+        <p class="weather">@weather.Emoji @weather.Temperature.ToString("0")°C @Umbraco.T("Weather.InStockholm") · @Umbraco.T(weather.MessageKey)</p>
     }
     <h1>@Model.HeroTitle</h1>
     <p>@Model.HeroText</p>
-    <a href="@(bookingPage?.Url() ?? "#")" class="btn">Boka bord</a>
+    <a href="@(bookingPage?.Url() ?? "#")" class="btn">@Umbraco.T("Home.BookTable")</a>
 </section>

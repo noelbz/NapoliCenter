@@ -22,11 +22,11 @@
     @if (!string.IsNullOrWhiteSpace(Model.MapAddress))
     {
         <div class="map"
-             data-map-src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.MapAddress)&output=embed"
-             data-map-title="Karta: @Model.MapAddress">
+             data-map-src="https://www.google.com/maps?q=@Uri.EscapeDataString(Model.MapAddress)&output=embed&hl=@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
+             data-map-title="@Model.MapAddress">
             <div class="map-placeholder">
-                <p>🗺️ Kartan visas via Google Maps, som använder cookies.</p>
-                <button type="button" class="btn" data-consent="all">Godkänn cookies och visa karta</button>
+                <p>@Umbraco.T("Map.Notice")</p>
+                <button type="button" class="btn" data-consent="all">@Umbraco.T("Map.Accept")</button>
             </div>
         </div>
     }

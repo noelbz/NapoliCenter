@@ -1,7 +1,7 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<Umbraco.Cms.Web.Common.PublishedModels.MenuItem>>
 @{
     var item = Model.Content;
-    var spiceLabels = new[] { "", "Mild", "Medelstark", "Stark" };
+    var spiceText = item.SpiceLevel > 0 ? Umbraco.T($"Spice.{item.SpiceLevel}") : string.Empty;
 }
 
 <article class="menu-item">
@@ -15,7 +15,7 @@
                 @item.Title
                 @if (item.SpiceLevel > 0)
                 {
-                    <span class="spice" title="@spiceLabels[item.SpiceLevel]" aria-label="Styrka: @spiceLabels[item.SpiceLevel]">@string.Concat(Enumerable.Repeat("🌶️", item.SpiceLevel))</span>
+                    <span class="spice" title="@spiceText" aria-label="@Umbraco.T("Spice.Label"): @spiceText">@string.Concat(Enumerable.Repeat("🌶️", item.SpiceLevel))</span>
                 }
             </h3>
             <span class="price">@item.Price kr</span>

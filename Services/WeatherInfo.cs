@@ -19,9 +19,10 @@ public record WeatherInfo(double Temperature, int WeatherCode, DateTime UpdatedA
         _ => "🌡️"
     };
 
-    public string Message =>
-        IsRainy || IsSnowy || IsStormy ? "Perfekt väder för en varm pizza inomhus!"
-        : Temperature >= 15 && WeatherCode <= 2 ? "Perfekt kväll för uteserveringen!"
-        : Temperature < 5 ? "Kallt ute – värm dig med en pizza från vedugnen!"
-        : "Välkommen in till oss!";
+    // Nyckel i Dictionary – översätts i vyn
+    public string MessageKey =>
+        IsRainy || IsSnowy || IsStormy ? "Weather.Rainy"
+        : Temperature >= 15 && WeatherCode <= 2 ? "Weather.Outdoor"
+        : Temperature < 5 ? "Weather.Cold"
+        : "Weather.Default";
 }

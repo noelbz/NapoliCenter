@@ -1,10 +1,19 @@
-﻿@model NapoliCenter.Models.BookingFormModel
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<NapoliCenter.Models.BookingFormModel>
 @using NapoliCenter.Controllers
+
+@functions {
+    // Hämtar valideringsfelet för ett fält och översätter det
+    private string FieldError(string field)
+    {
+        var error = ViewData.ModelState[field]?.Errors.FirstOrDefault()?.ErrorMessage;
+        return string.IsNullOrEmpty(error) ? string.Empty : Umbraco.T(error);
+    }
+}
 
 @if (TempData["BookingSuccess"] is string successMessage)
 {
     <div class="booking-success">
-        <h2>Bokning mottagen!</h2>
+        <h2>@Umbraco.T("Booking.SuccessTitle")</h2>
         <p>@successMessage</p>
     </div>
 }
@@ -14,54 +23,54 @@ else
     {
         <div class="form-row">
             <div class="form-group">
-                <label asp-for="Name"></label>
+                <label for="Name">@Umbraco.T("Booking.Name")</label>
                 <input asp-for="Name" autocomplete="name" />
-                <span asp-validation-for="Name" class="field-error"></span>
+                <span class="field-error">@FieldError("Name")</span>
             </div>
             <div class="form-group">
-                <label asp-for="Phone"></label>
+                <label for="Phone">@Umbraco.T("Booking.Phone")</label>
                 <input asp-for="Phone" type="tel" autocomplete="tel" />
-                <span asp-validation-for="Phone" class="field-error"></span>
+                <span class="field-error">@FieldError("Phone")</span>
             </div>
         </div>
 
         <div class="form-group">
-            <label asp-for="Email"></label>
+            <label for="Email">@Umbraco.T("Booking.Email")</label>
             <input asp-for="Email" type="email" autocomplete="email" />
-            <span asp-validation-for="Email" class="field-error"></span>
+            <span class="field-error">@FieldError("Email")</span>
         </div>
 
         <div class="form-row">
             <div class="form-group">
-                <label asp-for="BookingDate"></label>
+                <label for="BookingDate">@Umbraco.T("Booking.Date")</label>
                 <input asp-for="BookingDate" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
-                <span asp-validation-for="BookingDate" class="field-error"></span>
+                <span class="field-error">@FieldError("BookingDate")</span>
             </div>
             <div class="form-group">
-                <label asp-for="BookingTime"></label>
+                <label for="BookingTime">@Umbraco.T("Booking.Time")</label>
                 <select asp-for="BookingTime">
-                    <option value="">Välj tid</option>
+                    <option value="">@Umbraco.T("Booking.ChooseTime")</option>
                     @for (var hour = 11; hour <= 21; hour++)
                     {
                         <option value="@($"{hour:00}:00")">@($"{hour:00}:00")</option>
                         <option value="@($"{hour:00}:30")">@($"{hour:00}:30")</option>
                     }
                 </select>
-                <span asp-validation-for="BookingTime" class="field-error"></span>
+                <span class="field-error">@FieldError("BookingTime")</span>
             </div>
             <div class="form-group">
-                <label asp-for="Guests"></label>
+                <label for="Guests">@Umbraco.T("Booking.Guests")</label>
                 <input asp-for="Guests" type="number" min="1" max="12" />
-                <span asp-validation-for="Guests" class="field-error"></span>
+                <span class="field-error">@FieldError("Guests")</span>
             </div>
         </div>
 
         <div class="form-group">
-            <label asp-for="Message"></label>
-            <textarea asp-for="Message" rows="4" placeholder="Allergier, barnstol, födelsedag..."></textarea>
-            <span asp-validation-for="Message" class="field-error"></span>
+            <label for="Message">@Umbraco.T("Booking.Message")</label>
+            <textarea asp-for="Message" rows="4" placeholder="@Umbraco.T("Booking.MessagePlaceholder")"></textarea>
+            <span class="field-error">@FieldError("Message")</span>
         </div>
 
-        <button type="submit" class="btn">Skicka bokning</button>
+        <button type="submit" class="btn">@Umbraco.T("Booking.Submit")</button>
     }
 }

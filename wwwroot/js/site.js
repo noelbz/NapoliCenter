@@ -6,7 +6,7 @@ if (navToggle && siteNav) {
         const isOpen = siteNav.classList.toggle('open');
         navToggle.classList.toggle('open', isOpen);
         navToggle.setAttribute('aria-expanded', isOpen);
-        navToggle.setAttribute('aria-label', isOpen ? 'Stäng meny' : 'Öppna meny');
+        navToggle.setAttribute('aria-label', isOpen ? navToggle.dataset.closeLabel : navToggle.dataset.openLabel);
     });
 }
 

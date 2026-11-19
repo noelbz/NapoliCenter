@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using NapoliCenter.Data;
 using NapoliCenter.Models;
 using Umbraco.Cms.Core.Cache;
+using Umbraco.Cms.Core.Dictionary;
 using Umbraco.Cms.Core.Logging;
 using Umbraco.Cms.Core.Routing;
 using Umbraco.Cms.Core.Services;
@@ -15,8 +16,8 @@ namespace NapoliCenter.Controllers;
 
 public class BookingSurfaceController : SurfaceController
 {
-    private static readonly CultureInfo Swedish = new("sv-SE");
     private readonly IEFCoreScopeProvider<BookingContext> _scopeProvider;
+    private readonly ICultureDictionaryFactory _cultureDictionaryFactory;
 
     public BookingSurfaceController(
         IUmbracoContextAccessor umbracoContextAccessor,
@@ -25,10 +26,12 @@ public class BookingSurfaceController : SurfaceController
         AppCaches appCaches,
         IProfilingLogger profilingLogger,
         IPublishedUrlProvider publishedUrlProvider,
-        IEFCoreScopeProvider<BookingContext> scopeProvider)
+        IEFCoreScopeProvider<BookingContext> scopeProvider,
+        ICultureDictionaryFactory cultureDictionaryFactory)
         : base(umbracoContextAccessor, databaseFactory, services, appCaches, profilingLogger, publishedUrlProvider)
     {
         _scopeProvider = scopeProvider;
+        _cultureDictionaryFactory = cultureDictionaryFactory;
     }
 
     [HttpPost]
@@ -37,7 +40,7 @@ public class BookingSurfaceController : SurfaceController
     {
         if (model.BookingDate.Date < DateTime.Today)
         {
-            ModelState.AddModelError(nameof(model.BookingDate), "Välj ett datum från och med idag");
+            ModelState.AddModelError(nameof(model.BookingDate), "Booking.Error.DatePast");
         }
 
         if (!ModelState.IsValid)
@@ -62,9 +65,21 @@ public class BookingSurfaceController : SurfaceController
         });
         scope.Complete();
 
-        TempData["BookingSuccess"] =
-            $"Tack {model.Name}! Vi har tagit emot din bokning för {model.Guests} personer " +
-            $"den {model.BookingDate.ToString("d MMMM", Swedish)} kl. {model.BookingTime}.";
+        // Bekräftelsen på rätt språk
+        var dictionary = _cultureDictionaryFactory.CreateDictionary();
+        var template = dictionary["Booking.SuccessMessage"];
+        if (string.IsNullOrWhiteSpace(template))
+        {
+            template = "Tack {0}! Vi har tagit emot din bokning för {1} personer den {2} kl. {3}.";
+        }
+
+        var culture = CultureInfo.CurrentUICulture;
+        TempData["BookingSuccess"] = string.Format(
+            template,
+            model.Name,
+            model.Guests,
+            model.BookingDate.ToString("d MMMM", culture),
+            model.BookingTime);
 
         return RedirectToCurrentUmbracoPage();
     }

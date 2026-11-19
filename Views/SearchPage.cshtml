@@ -5,19 +5,18 @@
 @{
     Layout = "_Layout.cshtml";
     var title = string.IsNullOrWhiteSpace(Model.PageTitle) ? Model.Name : Model.PageTitle;
+    var culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
 
-    // Hämta sökordet från adressen, t.ex. /sok/?q=pizza
     var query = Context.Request.Query["q"].ToString().Trim();
 
     var results = string.IsNullOrWhiteSpace(query)
         ? new List<PublishedSearchResult>()
-        : ContentQuery.Search(query)
+        : ContentQuery.Search(query, culture)
             .Where(r => r.Content.IsVisible() && r.Content.TemplateId > 0)
             .ToList();
 }
 
 @functions {
-    // Skapar en kort förhandsvisning av sidans text
     private static string GetExcerpt(IPublishedContent page)
     {
         var text = page.Value<object>("bodyText")?.ToString()
@@ -38,14 +37,14 @@
 
 <section class="page-content">
     <form method="get" class="search-form" role="search">
-        <input type="search" name="q" value="@query" placeholder="Sök efter pizza, öppettider..." aria-label="Sökord" />
-        <button type="submit" class="btn">Sök</button>
+        <input type="search" name="q" value="@query" placeholder="@Umbraco.T("Search.Placeholder")" aria-label="@Umbraco.T("Search.Button")" />
+        <button type="submit" class="btn">@Umbraco.T("Search.Button")</button>
     </form>
 
     @if (!string.IsNullOrWhiteSpace(query))
     {
         <p class="search-summary">
-            @results.Count @(results.Count == 1 ? "träff" : "träffar") för <strong>"@query"</strong>
+            @results.Count @(results.Count == 1 ? Umbraco.T("Search.Hit") : Umbraco.T("Search.Hits")) @Umbraco.T("Search.For") <strong>"@query"</strong>
         </p>
 
         @if (results.Any())
@@ -65,7 +64,7 @@
         }
         else
         {
-            <p>Inga träffar. Testa ett annat ord, t.ex. <a href="?q=pizza">pizza</a> eller <a href="?q=öppettider">öppettider</a>.</p>
+            <p>@Umbraco.T("Search.NoResults") <a href="?q=pizza">pizza</a> @Umbraco.T("Search.Or") <a href="?q=margherita">margherita</a>.</p>
         }
     }
 </section>

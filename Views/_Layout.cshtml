@@ -1,9 +1,10 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @{
     var root = Model.Root();
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture;
 }
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="@currentCulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,15 +20,9 @@
     <header class="site-header">
         <a href="@root.Url()" class="logo">Napoli <span>Center</span></a>
 
-        <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="site-nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
         <nav class="site-nav" id="site-nav">
             <ul>
-                <li><a href="@root.Url()" class="@(Model.Id == root.Id ? "active" : "")">Hem</a></li>
+                <li><a href="@root.Url()" class="@(Model.Id == root.Id ? "active" : "")">@Umbraco.T("Nav.Home")</a></li>
                 @foreach (var item in root.Children().Where(x => x.IsVisible()))
                 {
                     <li>
@@ -36,6 +31,31 @@
                 }
             </ul>
         </nav>
+
+        @if (Model.Cultures.Count > 1)
+        {
+            <div class="lang-switch">
+                @foreach (var culture in Model.Cultures.Keys.OrderBy(c => c.StartsWith("sv", StringComparison.OrdinalIgnoreCase) ? 0 : 1))
+                {
+                    var isCurrent = string.Equals(culture, currentCulture.Name, StringComparison.OrdinalIgnoreCase);
+                    <a href="@Model.Url(culture)"
+                       hreflang="@culture"
+                       class="@(isCurrent ? "active" : "")"
+                       aria-current="@(isCurrent ? "true" : null)">@culture.Substring(0, 2).ToUpper()</a>
+                }
+            </div>
+        }
+
+        <button class="nav-toggle"
+                aria-label="@Umbraco.T("Nav.OpenMenu")"
+                data-open-label="@Umbraco.T("Nav.OpenMenu")"
+                data-close-label="@Umbraco.T("Nav.CloseMenu")"
+                aria-expanded="false"
+                aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <main>
@@ -43,18 +63,15 @@
     </main>
 
     <footer class="site-footer">
-        <p>© @DateTime.Now.Year Napoli Center · Skapad av Noel Zemicael</p>
-        <button type="button" class="cookie-settings-link" data-open-cookie-settings>Cookie-inställningar</button>
+        <p>© @DateTime.Now.Year Napoli Center · @Umbraco.T("Footer.CreatedBy") Noel Zemicael</p>
+        <button type="button" class="cookie-settings-link" data-open-cookie-settings>@Umbraco.T("Cookie.Settings")</button>
     </footer>
 
-    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie-inställningar" hidden>
-        <p>
-            🍪 Vi använder nödvändiga cookies för att sajten ska fungera. Med ditt godkännande
-            visar vi också en karta från Google Maps, som sätter egna cookies.
-        </p>
+    <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="@Umbraco.T("Cookie.Settings")" hidden>
+        <p>@Umbraco.T("Cookie.Text")</p>
         <div class="cookie-actions">
-            <button type="button" class="btn btn-secondary" data-consent="necessary">Endast nödvändiga</button>
-            <button type="button" class="btn" data-consent="all">Godkänn alla</button>
+            <button type="button" class="btn btn-secondary" data-consent="necessary">@Umbraco.T("Cookie.NecessaryOnly")</button>
+            <button type="button" class="btn" data-consent="all">@Umbraco.T("Cookie.AcceptAll")</button>
         </div>
     </div>
 </body>
