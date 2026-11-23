@@ -2,7 +2,7 @@
 
 Napoli Center is a website for a made-up pizza restaurant. I built it as a school project at Nackademin to learn **Umbraco**, a CMS (Content Management System) built on .NET.
 
-The idea is simple: the restaurant can update its menu, texts and pictures in Umbraco without touching any code, and visitors get a fast, good-looking website in Swedish or English.
+The idea is simple: the restaurant can update its menu, texts and pictures in Umbraco, and visitors get a fast, good-looking website in Swedish or English.
 
 ---
 
@@ -14,6 +14,7 @@ The idea is simple: the restaurant can update its menu, texts and pictures in Um
 - 🔍 **Search** the whole site
 - ☁️ **Show today's weather** in Stockholm on the start page
 - 🗺️ **Show a map** on the contact page (only after you accept cookies)
+- 🍪 **Ask before using cookies**, with a cookie policy that explains which cookies are used and why
 - 📱 **Work on mobile** with its own menu for small screens
 
 ---
@@ -69,7 +70,7 @@ These were the requirements for the assignment, and how I solved them:
 | Custom property | A chili picker 🌶️ I built myself for the backoffice |
 | Version control | Git and GitHub |
 | Use an API | Weather from the Open-Meteo API |
-| Sitemap, robots.txt, 404 and cookies | All included, with my own cookie banner |
+| Sitemap, robots.txt, 404 and cookies | All included, with my own cookie banner and a cookie policy page |
 | EF Core | Bookings are saved in their own database table |
 | Scheduled job | Fetches new weather every hour |
 | Lighthouse score | 100/100/100/100 on desktop and 99/100/100/100 on mobile |
@@ -83,6 +84,7 @@ This was my first bigger Umbraco project. The most useful things I learned were:
 - how to build page types and blocks so the content is easy to edit
 - how a website can support two languages
 - how to save data with Entity Framework Core
+- how to ask for consent before using cookies, and explain them in a cookie policy
 - how to make a website fast and accessible with the help of Lighthouse
 - how to find and fix errors with the browser's developer tools
 
