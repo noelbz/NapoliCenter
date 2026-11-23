@@ -651,3 +651,22 @@ h1, h2, h3, .logo {
         text-align: center;
     }
 }
+/* Cookie policy links */
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+    .footer-links .cookie-settings-link {
+        margin-top: 0;
+        color: var(--cream);
+    }
+
+.cookie-banner a {
+    color: var(--red-light);
+    white-space: nowrap;
+}

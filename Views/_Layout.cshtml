@@ -4,6 +4,7 @@
     var root = Model.Root();
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture;
     var isHome = Model.Id == root.Id;
+    var cookiePolicyPage = root.Value<IPublishedContent>("cookiePolicyPage");
 
     // Titel: bara "Napoli Center" på startsidan, annars "Sidnamn | Napoli Center"
     var pageTitle = isHome ? "Napoli Center" : $"{Model.Name} | Napoli Center";
@@ -99,11 +100,24 @@
 
     <footer class="site-footer">
         <p>© @DateTime.Now.Year Napoli Center · @Umbraco.T("Footer.CreatedBy") Noel Zemicael</p>
-        <button type="button" class="cookie-settings-link" data-open-cookie-settings>@Umbraco.T("Cookie.Settings")</button>
+        <p class="footer-links">
+            <button type="button" class="cookie-settings-link" data-open-cookie-settings>@Umbraco.T("Cookie.Settings")</button>
+            @if (cookiePolicyPage != null)
+            {
+                <span aria-hidden="true">·</span>
+                <a href="@cookiePolicyPage.Url()" class="cookie-settings-link">@cookiePolicyPage.Name</a>
+            }
+        </p>
     </footer>
 
     <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="@Umbraco.T("Cookie.Settings")" hidden>
-        <p>@Umbraco.T("Cookie.Text")</p>
+        <p>
+            @Umbraco.T("Cookie.Text")
+            @if (cookiePolicyPage != null)
+            {
+                <a href="@cookiePolicyPage.Url()">@Umbraco.T("Cookie.ReadPolicy")</a>
+            }
+        </p>
         <div class="cookie-actions">
             <button type="button" class="btn btn-secondary" data-consent="necessary">@Umbraco.T("Cookie.NecessaryOnly")</button>
             <button type="button" class="btn" data-consent="all">@Umbraco.T("Cookie.AcceptAll")</button>

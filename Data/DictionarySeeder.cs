@@ -20,6 +20,7 @@ public class DictionarySeeder : INotificationAsyncHandler<UmbracoApplicationStar
         ("Footer.CreatedBy", "Skapad av", "Created by"),
 
         // Cookies och karta
+        ("Cookie.ReadPolicy", "Läs vår cookiepolicy", "Read our cookie policy"),
         ("Cookie.Settings", "Cookie-inställningar", "Cookie settings"),
         ("Cookie.Text", "🍪 Vi använder nödvändiga cookies för att sajten ska fungera. Med ditt godkännande visar vi också en karta från Google Maps, som sätter egna cookies.", "🍪 We use necessary cookies to make the site work. With your consent we also show a map from Google Maps, which sets its own cookies."),
         ("Cookie.NecessaryOnly", "Endast nödvändiga", "Necessary only"),
